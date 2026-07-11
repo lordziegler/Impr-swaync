@@ -44,8 +44,13 @@
 @define-color er0    #FF6B2B;
 @define-color er2    #2A1008;
 
-@define-color glass  rgba(14, 12, 8, 0.90);
-@define-color glass2 rgba(20, 16, 8, 0.92);
+/* Frosted glass — alfa 0.55/0.58, el mismo que kitty y la waybar.
+   El desenfoque lo aplica niri (bloque `blur` en theme.kdl + la layer-rule de
+   swaync-control-center / swaync-notification-window en rules.kdl). Sin ese
+   blur detrás, un alfa tan bajo sería ilegible: es el desenfoque el que borra
+   el detalle del fondo y deja leer el texto encima. */
+@define-color glass  rgba(14, 12, 8, 0.55);
+@define-color glass2 rgba(20, 16, 8, 0.58);
 
 
 
@@ -53,7 +58,7 @@
 * {
 	all: unset;
 	font-size: 12px;
-	font-family: "GeistMono Nerd Font";
+	font-family: "JetBrainsMonoNL Nerd Font Mono";
 	transition: 0;
 }
 
