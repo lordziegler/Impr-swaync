@@ -52,6 +52,15 @@
 @define-color glass  rgba(14, 12, 8, 0.55);
 @define-color glass2 rgba(20, 16, 8, 0.58);
 
+/* Fondo de las notificaciones FLOTANTES — opaco, NO frosted.
+   No es una inconsistencia: su superficie es una columna de 500px × alto completo
+   de pantalla (swaync la crea así para apilar y animar), y niri desenfoca la
+   superficie entera, no sólo donde hay píxeles. Con blur, el efecto cubría media
+   pantalla. Sin region de blur (que la fija el cliente y swaync no la usa) no hay
+   forma de acotarlo, así que aquí el cristal es sólido.
+   El centro de control SÍ va frosted (@glass): su superficie sí mide lo que pinta. */
+@define-color notif-bg rgba(14, 12, 8, 0.92);
+
 
 
 /* === GLOBAL === */
@@ -240,7 +249,7 @@
 .floating-notifications.background .notification-row .notification-background {
 	margin: var(--gap);
 	border-radius: var(--radius);
-	background-color: @glass;
+	background-color: @notif-bg;   /* opaco: sin blur detrás (ver colors arriba) */
 	color: @am2;
 }
 
